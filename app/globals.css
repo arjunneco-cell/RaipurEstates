@@ -1,0 +1,310 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Gold — logo brand accent */
+  --gold: #C9A84C;
+  --gold-light: #E8C96A;
+  --gold-bright: #F5D980;
+  --gold-dark: #A07830;
+
+  /* Light theme — from logo palette */
+  --cream: #FAF8F4;
+  --cream-dark: #F4EFE6;
+  --white: #FFFFFF;
+  --navy: #1B2B4B;
+  --navy-light: #2E4A76;
+  --navy-muted: #5B6B80;
+  --navy-faint: #8896A5;
+  --warm-border: #E5DDD0;
+
+  /* Keep dark for admin */
+  --dark: #0A0A0B;
+  --dark-card: #111113;
+  --dark-elevated: #1A1A1E;
+  --dark-border: #2D2D35;
+  --white-muted: #9CA3AF;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--navy);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* Text Selection */
+::selection {
+  background-color: rgba(201, 168, 76, 0.25);
+  color: var(--navy);
+}
+
+/* Gold Text Effect */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #C9A84C 0%, #F5D980 50%, #C9A84C 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gold-shimmer {
+  background: linear-gradient(135deg, #C9A84C 0%, #F5D980 40%, #E8C96A 60%, #C9A84C 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Glassmorphism — light variants */
+.glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(229, 221, 208, 0.8);
+}
+
+.glass-gold {
+  background: rgba(201, 168, 76, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+.glass-dark {
+  background: rgba(27, 43, 75, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Button Styles */
+.btn-gold {
+  @apply relative overflow-hidden px-8 py-3 font-semibold rounded-lg transition-all duration-300;
+  color: #fff;
+  background: linear-gradient(135deg, #C9A84C, #F5D980, #C9A84C);
+  background-size: 200% auto;
+}
+
+.btn-gold:hover {
+  background-position: right center;
+  box-shadow: 0 0 30px rgba(201, 168, 76, 0.45);
+  transform: translateY(-2px);
+}
+
+.btn-outline-gold {
+  @apply px-8 py-3 font-semibold rounded-lg transition-all duration-300 border;
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.btn-outline-gold:hover {
+  background: rgba(201, 168, 76, 0.08);
+  box-shadow: 0 0 20px rgba(201, 168, 76, 0.2);
+}
+
+/* Property Card — light theme */
+.property-card {
+  @apply relative overflow-hidden rounded-2xl transition-all duration-500;
+  background: var(--white);
+  border: 1px solid var(--warm-border);
+}
+
+.property-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(201, 168, 76, 0.4);
+  box-shadow: 0 20px 50px rgba(27, 43, 75, 0.1), 0 0 25px rgba(201, 168, 76, 0.08);
+}
+
+/* Gold Divider */
+.gold-divider {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* Section Title */
+.section-title {
+  @apply font-heading text-4xl md:text-5xl font-bold;
+}
+
+.section-subtitle {
+  @apply text-lg mt-4 max-w-2xl;
+  color: var(--navy-muted);
+}
+
+/* Urgency Banner */
+.urgency-ticker { overflow: hidden; white-space: nowrap; }
+.urgency-ticker-inner { display: inline-flex; animation: ticker 30s linear infinite; }
+
+/* Image Overlay Gradient */
+.img-overlay {
+  background: linear-gradient(to top, rgba(27, 43, 75, 0.85) 0%, rgba(27, 43, 75, 0.2) 60%, transparent 100%);
+}
+
+/* Noise Texture Overlay */
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity: 0.02;
+  pointer-events: none;
+}
+
+/* Stats Counter */
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(135deg, #C9A84C, #F5D980);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Testimonial Stars */
+.star-rating { color: var(--gold); }
+
+/* Status Badges — adjusted for light bg */
+.badge-available {
+  @apply px-2 py-1 rounded-full text-xs font-semibold;
+  background: rgba(34, 197, 94, 0.1);
+  color: #15803d;
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.badge-sold {
+  @apply px-2 py-1 rounded-full text-xs font-semibold;
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.badge-construction {
+  @apply px-2 py-1 rounded-full text-xs font-semibold;
+  background: rgba(201, 168, 76, 0.12);
+  color: var(--gold-dark);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+}
+
+/* WhatsApp Float Button */
+.whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Page Transition */
+.page-enter { opacity: 0; transform: translateY(20px); }
+.page-enter-active { opacity: 1; transform: translateY(0); transition: all 0.4s ease; }
+
+/* Luxury Border */
+.luxury-border {
+  border-image: linear-gradient(135deg, #C9A84C, #F5D980, #C9A84C) 1;
+}
+
+/* Input Styles — light */
+.input-luxury {
+  @apply w-full px-4 py-3 rounded-lg outline-none transition-all duration-300;
+  background: var(--white);
+  border: 1px solid var(--warm-border);
+  color: var(--navy);
+}
+
+.input-luxury::placeholder { color: var(--navy-faint); }
+
+.input-luxury:focus {
+  border-color: var(--gold);
+  background: #FFFDF8;
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.12);
+}
+
+/* Filter Chip — light */
+.filter-chip {
+  @apply px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 cursor-pointer;
+  background: var(--white);
+  border: 1px solid var(--warm-border);
+  color: var(--navy-muted);
+}
+
+.filter-chip.active, .filter-chip:hover {
+  border-color: var(--gold);
+  color: var(--gold-dark);
+  background: rgba(201, 168, 76, 0.06);
+}
+
+/* Responsive Utility */
+@media (max-width: 768px) {
+  .section-title { font-size: 2rem; }
+}
+
+/* Loading Skeleton — light */
+@keyframes skeleton-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--cream-dark) 25%, #EEE8DF 50%, var(--cream-dark) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s infinite;
+}
+
+/* Smooth number animation */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Admin table — keep dark for admin pages */
+.admin-table th {
+  @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider;
+  color: var(--gold);
+}
+
+.admin-table td {
+  @apply px-4 py-4 text-sm;
+  border-bottom: 1px solid var(--dark-border);
+}
+
+/* Price badge */
+.price-badge {
+  background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(245,217,128,0.06));
+  border: 1px solid rgba(201,168,76,0.25);
+}
+
+/* Navbar scrolled — light white */
+.nav-scrolled {
+  background: rgba(255, 255, 255, 0.97) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid rgba(229, 221, 208, 0.9) !important;
+  box-shadow: 0 2px 20px rgba(27, 43, 75, 0.08) !important;
+}
